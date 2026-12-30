@@ -72,6 +72,27 @@ resource "digitalocean_app" "popolhub_backend" {
         key   = "FRONTEND_URL"
         value = var.frontend_url
       }
+      env {
+        key   = "SMTP_HOST"
+        value = var.smtp_host
+      }
+      env {
+        key   = "SMTP_PORT"
+        value = tostring(var.smtp_port)
+      }
+      env {
+        key   = "SMTP_USER"
+        value = var.smtp_user
+      }
+      env {
+        key   = "SMTP_PASSWORD"
+        value = var.smtp_password
+        type  = "SECRET"
+      }
+      env {
+        key   = "SMTP_FROM"
+        value = var.smtp_from
+      }
     }
 
     dynamic "domain" {

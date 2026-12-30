@@ -52,3 +52,29 @@ variable "frontend_url" {
   description = "The frontend's public URL - the backend's CORS allow-list and invite-email links"
   type        = string
 }
+
+variable "smtp_host" {
+  description = "SMTP server for invite emails"
+  type        = string
+}
+
+variable "smtp_port" {
+  description = "SMTP server port"
+  type        = number
+}
+
+variable "smtp_user" {
+  description = "SMTP login username"
+  type        = string
+}
+
+variable "smtp_password" {
+  description = "SMTP login password"
+  type        = string
+  sensitive   = true
+}
+
+variable "smtp_from" {
+  description = "Sender address of invite emails"
+  type        = string
+}

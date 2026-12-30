@@ -12,6 +12,12 @@ module "app_platform" {
 
   jwt_secret   = var.jwt_secret
   frontend_url = "https://www.${digitalocean_domain.popolhub.name}"
+
+  smtp_host     = var.smtp_host
+  smtp_port     = var.smtp_port
+  smtp_user     = var.smtp_user
+  smtp_password = var.smtp_password
+  smtp_from     = var.smtp_from
 }
 
 output "frontend_app_url" {
