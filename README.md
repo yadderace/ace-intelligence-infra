@@ -66,7 +66,27 @@ workspace.
 Run these from inside `ace-master/`:
 
 1. `terraform login` (already done once per machine).
-2. Export `TF_VAR_do_token` with a DigitalOcean API token (kept out of any file).
+2. Check the workspace's **Terraform variables** in Terraform Cloud (runs execute there, so values
+   are set in the workspace, not on your machine or in any file):
+
+   | Variable | Sensitive | Value |
+   |---|---|---|
+   | `do_token` | yes | DigitalOcean API token |
+   | `jwt_secret` | yes | Signs the backend's logins (`openssl rand -hex 32`) |
+   | `smtp_host` | no | Mail server for invite emails, e.g. `smtp.gmail.com` |
+   | `smtp_port` | no | e.g. `587` |
+   | `smtp_user` | no | Mail login |
+   | `smtp_password` | yes | Mail password (a Gmail app password) |
+   | `smtp_from` | no | Sender address of invite emails |
+
 3. `terraform init`
 4. `terraform plan`
 5. `terraform apply`
+
+**Check the plan before applying.** As of December 2026 production has changes made outside
+Terraform, so a full apply would also remove a database firewall rule and change the frontend's
+routing. Until that is reconciled, limit an apply to what you mean to change, for example:
+
+```bash
+terraform apply -target=module.app_platform.digitalocean_app.popolhub_backend
+```
